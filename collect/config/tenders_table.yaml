@@ -1,0 +1,28 @@
+# Schéma de la table landing ao_landing.tenders.
+# Lu par Terraform (création de la table) ET par Python (ordre des colonnes du CSV, load job).
+# Landing = valeurs brutes, telles qu'extraites : les montants et dates restent en STRING,
+# c'est dbt (couche curated) qui les type.
+table:
+  partition_field: scraped_at
+  columns:
+    - {name: tender_key,           type: STRING,    mode: REQUIRED, description: "sha256(acheteur|reference) : identifiant stable"}
+    - {name: reference,            type: STRING,    mode: NULLABLE, description: "Numéro de l'AO tel qu'affiché"}
+    - {name: acheteur,             type: STRING,    mode: REQUIRED, description: "Vient de sources.yaml, jamais du LLM"}
+    - {name: type_acheteur,        type: STRING,    mode: NULLABLE, description: "Vient de sources.yaml"}
+    - {name: objet,                type: STRING,    mode: NULLABLE, description: "Objet du marché"}
+    - {name: type_procedure,       type: STRING,    mode: NULLABLE, description: "AOO, AOR, concours, consultation, ..."}
+    - {name: secteur,              type: STRING,    mode: NULLABLE, description: "Secteur classé par le LLM (liste fermée)"}
+    - {name: statut,               type: STRING,    mode: NULLABLE, description: "ouvert, reporte, attribue, infructueux, annule, inconnu"}
+    - {name: date_publication,     type: STRING,    mode: NULLABLE, description: "Brut, ex. 12/11/2026"}
+    - {name: date_limite,          type: STRING,    mode: NULLABLE, description: "Brut, ex. 26/11/2026 à 10h00"}
+    - {name: estimation_mad,       type: STRING,    mode: NULLABLE, description: "Brut, ex. 1 200 000,00 Dhs TTC"}
+    - {name: caution_mad,          type: STRING,    mode: NULLABLE, description: "Brut, ex. 24 000,00 Dhs"}
+    - {name: attributaire,         type: STRING,    mode: NULLABLE, description: "Entreprise attributaire (organisation uniquement)"}
+    - {name: montant_attribue_mad, type: STRING,    mode: NULLABLE, description: "Brut"}
+    - {name: ville,                type: STRING,    mode: NULLABLE, description: "Lieu d'exécution ou siège de l'acheteur"}
+    - {name: pdf_url,              type: STRING,    mode: NULLABLE, description: "Lien absolu vers l'avis PDF"}
+    - {name: source_url,           type: STRING,    mode: REQUIRED, description: "Page de liste où l'AO a été trouvé"}
+    - {name: content_hash,         type: STRING,    mode: REQUIRED, description: "sha256 du PDF (ou de la ligne si pas de PDF)"}
+    - {name: extraction_status,    type: STRING,    mode: REQUIRED, description: "ok, no_pdf, pdf_too_large, pdf_error, llm_error, reused"}
+    - {name: scraped_at,           type: TIMESTAMP, mode: REQUIRED, description: "Première fois que ce contenu a été extrait"}
+    - {name: last_seen_at,         type: TIMESTAMP, mode: REQUIRED, description: "Dernier run où l'AO était visible"}

@@ -1,0 +1,22 @@
+# Sites collectés. Ajouter une source = ajouter un bloc, sans toucher au code.
+# Avant d'ajouter un site : lire son robots.txt et ses mentions légales,
+# et vérifier que le tableau des AO apparaît dans le code source HTML (pas chargé en JavaScript).
+sources:
+  - acheteur: AMMC
+    type_acheteur: autorite_regulation
+    ville: Rabat
+    start_url: https://www.ammc.ma/fr/appel-d-offres
+    max_pages: 10
+
+  - acheteur: Bank Al-Maghrib
+    type_acheteur: banque_centrale
+    ville: Rabat
+    start_url: https://www.bkam.ma/Achats/Appels-d-offres
+    max_pages: 1
+
+  # À vérifier (robots.txt non lu) avant de décommenter :
+  # - acheteur: OFPPT
+  #   type_acheteur: etablissement_public
+  #   ville: Casablanca
+  #   start_url: https://www.ofppt.ma/fr/appels-doffres
+  #   max_pages: 3

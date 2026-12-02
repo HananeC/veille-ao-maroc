@@ -1,0 +1,34 @@
+# --- Secrets : ne JAMAIS committer ---
+.env
+*.env
+!.env.example
+credentials*.json
+service-account*.json
+*.json.key
+
+# --- Terraform ---
+*.tfvars
+!*.tfvars.example
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+
+# --- dbt ---
+transformation/dbt/target/
+transformation/dbt/logs/
+transformation/dbt/dbt_packages/
+
+# --- Données générées ---
+data/
+collect/data/
+*.csv
+!transformation/dbt/seeds/*.csv
+*.pdf
+
+# --- Python / éditeur ---
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store

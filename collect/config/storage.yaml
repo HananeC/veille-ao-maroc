@@ -1,0 +1,9 @@
+# Noms partagés par Terraform ET par le code Python (rien en dur ailleurs).
+# Le projet GCP et la région viennent des variables d'environnement
+# GCP_PROJECT_ID et GCP_REGION (posées par Terraform pour la fonction).
+bucket_suffix: ao-landing-raw        # bucket final : <project_id>-ao-landing-raw
+csv_prefix: tenders/                 # gs://<bucket>/tenders/<timestamp>.csv
+pdf_prefix: pdf/                     # gs://<bucket>/pdf/<sha256>.pdf
+landing_dataset: ao_landing
+landing_table: tenders
+secret_gemini: ao-gemini-api-key
